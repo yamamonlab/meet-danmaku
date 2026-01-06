@@ -108,17 +108,18 @@ async function openDanmakuWindow(): Promise<void> {
         }
 
         // 新しいウィンドウを作成
-        const window = await chrome.windows.create({
+        // 新しいウィンドウを作成
+        const createdWindow = await chrome.windows.create({
             url: chrome.runtime.getURL('src/danmaku-window/danmaku-window.html'),
             type: 'popup',
-            width: screen.availWidth,
-            height: screen.availHeight,
+            width: 1920,
+            height: 1080,
             left: 0,
             top: 0,
         });
 
-        if (window.tabs && window.tabs[0]) {
-            danmakuWindowTabId = window.tabs[0].id || null;
+        if (createdWindow.tabs && createdWindow.tabs[0]) {
+            danmakuWindowTabId = createdWindow.tabs[0].id || null;
         }
 
         console.log('[ServiceWorker] 弾幕ウィンドウを開いたよ');
