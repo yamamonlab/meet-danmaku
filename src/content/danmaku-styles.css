@@ -1,0 +1,54 @@
+/**
+ * 弾幕表示用スタイル
+ */
+
+/* オーバーレイコンテナ */
+#danmaku-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;  /* クリックを透過 */
+  z-index: 999999;       /* 最前面に表示 */
+  overflow: hidden;
+}
+
+/* 弾幕アイテム */
+.danmaku-item {
+  position: absolute;
+  right: -100%;  /* 初期位置: 画面右外 */
+  white-space: nowrap;
+  font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', sans-serif;
+  font-weight: bold;
+  
+  /* テキストに縁取りを追加（視認性向上） */
+  text-shadow: 
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000,
+    1px 1px 0 #000,
+    2px 2px 4px rgba(0, 0, 0, 0.5);
+  
+  /* アニメーション */
+  animation-name: danmaku-flow;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* 弾幕スクロールアニメーション */
+@keyframes danmaku-flow {
+  0% {
+    transform: translateX(0);
+    right: -100%;
+  }
+  100% {
+    transform: translateX(calc(-100% - 100vw));
+    right: -100%;
+  }
+}
+
+/* 発言者名を含む弾幕のスタイル強調 */
+.danmaku-item.with-sender {
+  /* 必要に応じてカスタムスタイルを追加 */
+}

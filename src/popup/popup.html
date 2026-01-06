@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meet Danmaku 設定</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- ヘッダー -->
+    <header class="header">
+      <h1 class="title">🎯 Meet Danmaku</h1>
+      <p class="subtitle">ニコニコ風弾幕</p>
+    </header>
+
+    <!-- メイントグル -->
+    <div class="toggle-section">
+      <label class="toggle-label">
+        <span class="toggle-text">弾幕を有効にする</span>
+        <div class="toggle-switch">
+          <input type="checkbox" id="enableToggle" checked>
+          <span class="toggle-slider"></span>
+        </div>
+      </label>
+    </div>
+
+    <!-- 設定セクション -->
+    <div class="settings-section">
+      <!-- 速度 -->
+      <div class="setting-item">
+        <label for="durationSlider">
+          <span class="setting-label">速度</span>
+          <span class="setting-value" id="durationValue">8秒</span>
+        </label>
+        <input type="range" id="durationSlider" min="3" max="15" value="8">
+        <div class="setting-hint">
+          <span>速い</span>
+          <span>遅い</span>
+        </div>
+      </div>
+
+      <!-- フォントサイズ -->
+      <div class="setting-item">
+        <label for="fontSizeSlider">
+          <span class="setting-label">文字サイズ</span>
+          <span class="setting-value" id="fontSizeValue">24px</span>
+        </label>
+        <input type="range" id="fontSizeSlider" min="14" max="48" value="24">
+        <div class="setting-hint">
+          <span>小さい</span>
+          <span>大きい</span>
+        </div>
+      </div>
+
+      <!-- 透明度 -->
+      <div class="setting-item">
+        <label for="opacitySlider">
+          <span class="setting-label">透明度</span>
+          <span class="setting-value" id="opacityValue">80%</span>
+        </label>
+        <input type="range" id="opacitySlider" min="20" max="100" value="80">
+        <div class="setting-hint">
+          <span>薄い</span>
+          <span>濃い</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- テストボタン -->
+    <div class="action-section">
+      <button id="testButton" class="test-button">
+        💬 テスト弾幕を発射
+      </button>
+    </div>
+
+    <!-- フッター -->
+    <footer class="footer">
+      <p>🌸 Powered by ZERO_GRAVITY</p>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
