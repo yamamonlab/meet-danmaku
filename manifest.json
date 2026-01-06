@@ -33,7 +33,7 @@
         "src/content/index.ts"
       ],
       "css": [
-        "src/content/danmaku.css"
+        "danmaku.css"
       ],
       "run_at": "document_idle"
     }
