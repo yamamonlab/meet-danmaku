@@ -1,5 +1,6 @@
 /**
  * 弾幕表示用スタイル
+ * ニコニコ動画風の弾幕アニメーション
  */
 
 /* オーバーレイコンテナ */
@@ -9,46 +10,188 @@
   left: 0;
   width: 100vw;
   height: 100vh;
-  pointer-events: none;  /* クリックを透過 */
-  z-index: 999999;       /* 最前面に表示 */
+  pointer-events: none;
+  /* クリックを透過 */
+  z-index: 999999;
+  /* 最前面に表示 */
   overflow: hidden;
 }
 
 /* 弾幕アイテム */
 .danmaku-item {
   position: absolute;
-  right: -100%;  /* 初期位置: 画面右外 */
+  left: 100%;
+  /* 初期位置: 画面右端の外 */
   white-space: nowrap;
   font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', sans-serif;
   font-weight: bold;
-  
+
   /* テキストに縁取りを追加（視認性向上） */
-  text-shadow: 
-    -1px -1px 0 #000,
-    1px -1px 0 #000,
-    -1px 1px 0 #000,
-    1px 1px 0 #000,
-    2px 2px 4px rgba(0, 0, 0, 0.5);
-  
+  text-shadow:
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000,
+    0 0 8px rgba(0, 0, 0, 0.8);
+
   /* アニメーション */
   animation-name: danmaku-flow;
   animation-timing-function: linear;
   animation-fill-mode: forwards;
 }
 
-/* 弾幕スクロールアニメーション */
+/* 弾幕スクロールアニメーション - 画面右端から左端へ */
 @keyframes danmaku-flow {
-  0% {
+  from {
     transform: translateX(0);
-    right: -100%;
   }
-  100% {
-    transform: translateX(calc(-100% - 100vw));
-    right: -100%;
+
+  to {
+    /* 画面幅 + 弾幕自身の幅分を移動 */
+    transform: translateX(calc(-100vw - 100%));
   }
 }
 
-/* 発言者名を含む弾幕のスタイル強調 */
-.danmaku-item.with-sender {
-  /* 必要に応じてカスタムスタイルを追加 */
+/* ========================================
+   カラーバリエーション
+   ======================================== */
+
+/* 白（デフォルト） */
+.danmaku-color-white {
+  color: #ffffff;
+}
+
+/* 赤 */
+.danmaku-color-red {
+  color: #ff0000;
+}
+
+/* ピンク */
+.danmaku-color-pink {
+  color: #ff8080;
+}
+
+/* オレンジ */
+.danmaku-color-orange {
+  color: #ffc000;
+}
+
+/* 黄色 */
+.danmaku-color-yellow {
+  color: #ffff00;
+}
+
+/* 緑 */
+.danmaku-color-green {
+  color: #00ff00;
+}
+
+/* シアン */
+.danmaku-color-cyan {
+  color: #00ffff;
+}
+
+/* 青 */
+.danmaku-color-blue {
+  color: #0000ff;
+}
+
+/* 紫 */
+.danmaku-color-purple {
+  color: #c000ff;
+}
+
+/* ========================================
+   サイズバリエーション
+   ======================================== */
+
+.danmaku-size-small {
+  font-size: 18px !important;
+}
+
+.danmaku-size-medium {
+  font-size: 24px !important;
+}
+
+.danmaku-size-large {
+  font-size: 36px !important;
+}
+
+/* ========================================
+   位置バリエーション（上固定・下固定）
+   ======================================== */
+
+/* 上固定弾幕 */
+.danmaku-position-top {
+  animation-name: danmaku-fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+}
+
+/* 下固定弾幕 */
+.danmaku-position-bottom {
+  animation-name: danmaku-fixed !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  top: auto !important;
+  bottom: 10%;
+}
+
+/* 固定弾幕のアニメーション（フェードイン・アウト） */
+@keyframes danmaku-fixed {
+  0% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 1;
+  }
+
+  90% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* ========================================
+   エフェクト
+   ======================================== */
+
+/* 虹色グラデーション */
+.danmaku-effect-rainbow {
+  background: linear-gradient(90deg,
+      #ff0000, #ff8000, #ffff00, #00ff00,
+      #00ffff, #0080ff, #8000ff, #ff0080);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation:
+    danmaku-flow 8s linear forwards,
+    rainbow-shift 1s linear infinite;
+}
+
+@keyframes rainbow-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* グロー（発光） */
+.danmaku-effect-glow {
+  text-shadow:
+    0 0 10px currentColor,
+    0 0 20px currentColor,
+    0 0 30px currentColor,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    2px 2px 0 #000;
 }

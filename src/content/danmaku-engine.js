@@ -8,16 +8,23 @@ class DanmakuEngine {
     // デフォルト設定
     this.config = {
       enabled: true,
-      duration: 8000,        // 弾幕が流れる時間（ms）
-      fontSize: 24,          // フォントサイズ（px）
-      opacity: 0.8,          // 透明度（0-1）
+      duration: 10000,       // 弾幕が流れる時間（ms）- 長めに
+      fontSize: 28,          // フォントサイズ（px）- 少し大きく
+      opacity: 0.9,          // 透明度（0-1）
       color: '#ffffff',      // 文字色
-      lanes: 12,             // レーン数（縦に何行まで表示するか）
+      lanes: 15,             // レーン数（縦に何行まで表示するか）
+      randomColor: true,     // ランダムカラーを有効にする
       ...options
     };
 
     // レーン管理（各レーンの使用終了時刻を保持）
     this.laneEndTimes = new Array(this.config.lanes).fill(0);
+
+    // カラーパレット（ニコニコ風）
+    this.colorPalette = [
+      'white', 'red', 'pink', 'orange', 'yellow',
+      'green', 'cyan', 'blue', 'purple'
+    ];
 
     // オーバーレイコンテナ
     this.container = null;
@@ -45,6 +52,75 @@ class DanmakuEngine {
   }
 
   /**
+   * コマンドを解析（ニコニコ風）
+   * 例: "/red big ue こんにちは" → { color: 'red', size: 'large', position: 'top', text: 'こんにちは' }
+   * @param {string} text - コマンド付きテキスト
+   * @returns {Object} 解析結果
+   */
+  parseCommand(text) {
+    const result = {
+      color: null,
+      size: null,
+      position: null,  // 'top', 'bottom', or null (flow)
+      effect: null,    // 'rainbow', 'glow', etc.
+      text: text
+    };
+
+    // コマンドパターン
+    const colorCommands = {
+      'white': 'white', 'shiro': 'white', '白': 'white',
+      'red': 'red', 'aka': 'red', '赤': 'red',
+      'pink': 'pink', 'ピンク': 'pink',
+      'orange': 'orange', 'オレンジ': 'orange',
+      'yellow': 'yellow', 'ki': 'yellow', '黄': 'yellow',
+      'green': 'green', 'midori': 'green', '緑': 'green',
+      'cyan': 'cyan', 'シアン': 'cyan',
+      'blue': 'blue', 'ao': 'blue', '青': 'blue',
+      'purple': 'purple', 'murasaki': 'purple', '紫': 'purple',
+    };
+
+    const sizeCommands = {
+      'big': 'large', 'large': 'large', '大': 'large', 'ookii': 'large',
+      'small': 'small', '小': 'small', 'chiisai': 'small',
+      'medium': 'medium', '中': 'medium',
+    };
+
+    const positionCommands = {
+      'ue': 'top', 'top': 'top', '上': 'top',
+      'shita': 'bottom', 'bottom': 'bottom', '下': 'bottom',
+    };
+
+    const effectCommands = {
+      'rainbow': 'rainbow', '虹': 'rainbow', 'niji': 'rainbow',
+      'glow': 'glow', '光': 'glow', 'hikari': 'glow',
+    };
+
+    // スラッシュコマンドを解析
+    const words = text.split(/\s+/);
+    const remainingWords = [];
+
+    for (const word of words) {
+      const lowerWord = word.toLowerCase();
+      const cleanWord = lowerWord.replace(/^\//, '');  // 先頭のスラッシュを除去
+
+      if (colorCommands[cleanWord]) {
+        result.color = colorCommands[cleanWord];
+      } else if (sizeCommands[cleanWord]) {
+        result.size = sizeCommands[cleanWord];
+      } else if (positionCommands[cleanWord]) {
+        result.position = positionCommands[cleanWord];
+      } else if (effectCommands[cleanWord]) {
+        result.effect = effectCommands[cleanWord];
+      } else {
+        remainingWords.push(word);
+      }
+    }
+
+    result.text = remainingWords.join(' ');
+    return result;
+  }
+
+  /**
    * 弾幕を発射
    * @param {string} text - 表示するテキスト
    * @param {string} sender - 送信者名（オプション）
@@ -54,28 +130,66 @@ class DanmakuEngine {
       return;
     }
 
-    // 表示するテキストを生成
-    const displayText = sender ? `${sender}: ${text}` : text;
+    // コマンドを解析
+    const parsed = this.parseCommand(text);
+    const displayText = sender ? `${sender}: ${parsed.text}` : parsed.text;
+
+    if (!displayText.trim()) {
+      return;  // 空のテキストは無視
+    }
 
     // 弾幕要素を作成
     const danmaku = document.createElement('div');
     danmaku.className = 'danmaku-item';
     danmaku.textContent = displayText;
 
+    // カラーを決定
+    let colorClass = 'danmaku-color-white';
+    if (parsed.color) {
+      colorClass = `danmaku-color-${parsed.color}`;
+    } else if (this.config.randomColor) {
+      // ランダムカラー
+      const randomColor = this.colorPalette[Math.floor(Math.random() * this.colorPalette.length)];
+      colorClass = `danmaku-color-${randomColor}`;
+    }
+    danmaku.classList.add(colorClass);
+
+    // サイズを適用
+    if (parsed.size) {
+      danmaku.classList.add(`danmaku-size-${parsed.size}`);
+    }
+
+    // 位置を適用
+    if (parsed.position) {
+      danmaku.classList.add(`danmaku-position-${parsed.position}`);
+    }
+
+    // エフェクトを適用
+    if (parsed.effect) {
+      danmaku.classList.add(`danmaku-effect-${parsed.effect}`);
+    }
+
     // スタイルを適用
-    danmaku.style.fontSize = `${this.config.fontSize}px`;
+    const fontSize = parsed.size === 'large' ? 36 : (parsed.size === 'small' ? 18 : this.config.fontSize);
+    danmaku.style.fontSize = `${fontSize}px`;
     danmaku.style.opacity = this.config.opacity;
-    danmaku.style.color = this.config.color;
     danmaku.style.animationDuration = `${this.config.duration}ms`;
 
-    // 空いているレーンを探す
-    const lane = this.findAvailableLane();
-    const laneHeight = this.config.fontSize + 8; // マージンを含む
-    danmaku.style.top = `${lane * laneHeight + 10}px`;
+    // 位置を設定
+    if (parsed.position === 'top' || parsed.position === 'bottom') {
+      // 固定表示の場合はレーン管理しない
+      if (parsed.position === 'top') {
+        danmaku.style.top = '10%';
+      }
+    } else {
+      // 通常の流れる弾幕 - 空いているレーンを探す
+      const lane = this.findAvailableLane();
+      const laneHeight = fontSize + 8;
+      danmaku.style.top = `${lane * laneHeight + 20}px`;
 
-    // レーンの使用終了時刻を更新
-    // 弾幕が画面の1/3を過ぎたら次の弾幕を流せるようにする
-    this.laneEndTimes[lane] = Date.now() + (this.config.duration / 3);
+      // レーンの使用終了時刻を更新
+      this.laneEndTimes[lane] = Date.now() + (this.config.duration / 3);
+    }
 
     // コンテナに追加
     this.container.appendChild(danmaku);
@@ -91,6 +205,8 @@ class DanmakuEngine {
         danmaku.remove();
       }
     }, this.config.duration + 1000);
+
+    console.log(`[Danmaku] 弾幕発射: "${displayText}" color=${colorClass}`);
   }
 
   /**

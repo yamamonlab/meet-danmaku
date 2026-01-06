@@ -6,11 +6,12 @@
 // デフォルト設定
 const DEFAULT_CONFIG = {
     enabled: true,
-    duration: 8000,
-    fontSize: 24,
-    opacity: 0.8,
+    duration: 10000,
+    fontSize: 28,
+    opacity: 0.9,
     color: '#ffffff',
-    lanes: 12
+    lanes: 15,
+    randomColor: true
 };
 
 /**
