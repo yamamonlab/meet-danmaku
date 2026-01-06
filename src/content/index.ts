@@ -1,6 +1,7 @@
 /**
  * Content Script エントリーポイント
  * DanmakuEngineとChatObserverを統合
+ * 弾幕ウィンドウへのメッセージ送信機能を追加
  */
 
 import { DanmakuEngine } from './danmaku-engine';
@@ -16,18 +17,23 @@ async function initialize(): Promise<void> {
 
     // 保存された設定を読み込み
     try {
-        const stored = await chrome.storage.sync.get(DEFAULT_CONFIG);
+        const keys = Object.keys(DEFAULT_CONFIG);
+        const stored = await chrome.storage.sync.get(keys);
         currentConfig = { ...DEFAULT_CONFIG, ...stored } as DanmakuConfig;
     } catch (e) {
         console.warn('[MeetDanmaku] 設定の読み込みに失敗、デフォルトを使うね');
     }
 
-    // 弾幕エンジンを初期化
+    // 弾幕エンジンを初期化（ローカル表示用）
     danmakuEngine = new DanmakuEngine(currentConfig);
 
     // チャット監視を初期化
     chatObserver = new ChatObserver((text, sender) => {
+        // ローカルで弾幕を表示
         danmakuEngine?.fire(text, sender || '');
+
+        // 弾幕ウィンドウにもメッセージを送信
+        sendToDanmakuWindow(text, sender);
     });
 
     // 監視を開始
@@ -40,6 +46,19 @@ async function initialize(): Promise<void> {
     });
 
     console.log('[MeetDanmaku] 初期化完了！ Google Meetで弾幕が流れるよ');
+}
+
+// 弾幕ウィンドウにメッセージを送信
+function sendToDanmakuWindow(text: string, sender: string | null): void {
+    try {
+        chrome.runtime.sendMessage({
+            type: 'DANMAKU_MESSAGE',
+            text: text,
+            sender: sender || ''
+        });
+    } catch (e) {
+        // Service Workerが応答しない場合は無視
+    }
 }
 
 function handleMessage(

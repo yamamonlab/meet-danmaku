@@ -1,9 +1,11 @@
 /**
  * Popup UI ロジック（TypeScript版）
+ * 弾幕ウィンドウを開く機能を追加
  */
 
 import { DanmakuConfig, DEFAULT_CONFIG } from '../types';
 
+const openWindowButton = document.getElementById('openWindowButton') as HTMLButtonElement;
 const enableToggle = document.getElementById('enableToggle') as HTMLInputElement;
 const durationSlider = document.getElementById('durationSlider') as HTMLInputElement;
 const durationValue = document.getElementById('durationValue') as HTMLSpanElement;
@@ -55,6 +57,19 @@ function updateSettingsSectionState(enabled: boolean): void {
 }
 
 function setupEventListeners(): void {
+    // 弾幕ウィンドウを開く
+    openWindowButton.addEventListener('click', async () => {
+        try {
+            await chrome.runtime.sendMessage({ type: 'OPEN_DANMAKU_WINDOW' });
+            openWindowButton.textContent = '✅ 開いたよ！';
+            setTimeout(() => {
+                openWindowButton.textContent = '🖥️ 弾幕ウィンドウを開く';
+            }, 2000);
+        } catch (e) {
+            console.error('弾幕ウィンドウを開けなかった:', e);
+        }
+    });
+
     enableToggle.addEventListener('change', () => {
         updateSettingsSectionState(enableToggle.checked);
         saveConfig();

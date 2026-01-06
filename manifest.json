@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Meet Danmaku - ニコニコ風弾幕",
-  "version": "0.2.0",
-  "description": "Google Meetのチャットメッセージをニコニコ動画風の弾幕として表示する拡張機能",
+  "version": "0.3.0",
+  "description": "Google Meetのチャットメッセージをニコニコ動画風の弾幕として表示する拡張機能（画面共有対応）",
   "author": "Sunwood-ai-labs",
   "permissions": [
     "storage",
-    "activeTab"
+    "activeTab",
+    "tabs"
   ],
   "host_permissions": [
     "*://meet.google.com/*"

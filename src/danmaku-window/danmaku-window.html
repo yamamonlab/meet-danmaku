@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet Danmaku - 弾幕ウィンドウ</title>
+    <link rel="stylesheet" href="danmaku-window.css">
+</head>
+
+<body>
+    <div id="danmaku-container"></div>
+
+    <!-- 操作パネル（マウスホバーで表示） -->
+    <div id="control-panel">
+        <div class="control-header">
+            <span>🎯 Meet Danmaku</span>
+            <button id="close-btn" title="閉じる">✕</button>
+        </div>
+        <div class="control-body">
+            <p>このウィンドウを画面共有してね</p>
+            <button id="test-btn">💬 テスト弾幕</button>
+            <button id="clear-btn">🗑️ クリア</button>
+        </div>
+    </div>
+
+    <script type="module" src="danmaku-window.ts"></script>
+</body>
+
+</html>

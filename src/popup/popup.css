@@ -35,6 +35,37 @@ body {
     color: rgba(255, 255, 255, 0.6);
 }
 
+/* 弾幕ウィンドウを開くボタン（メイン機能） */
+.primary-action {
+    margin-bottom: 16px;
+    text-align: center;
+}
+
+.open-window-button {
+    width: 100%;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #ff6b6b, #ffd93d);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.open-window-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+.hint {
+    margin-top: 6px;
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.5);
+}
+
 .toggle-section {
     margin-bottom: 16px;
 }

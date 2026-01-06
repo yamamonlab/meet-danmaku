@@ -1,0 +1,200 @@
+/* 弾幕専用ウィンドウ - 透過背景スタイル */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    /* 透過背景 - 緑色（クロマキー用）またはほぼ透明 */
+    background: rgba(0, 0, 0, 0.01);
+}
+
+/* 弾幕コンテナ */
+#danmaku-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+/* 弾幕アイテム */
+.danmaku-item {
+    position: fixed;
+    top: 0;
+    left: 0;
+    white-space: nowrap;
+    font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', 'Noto Sans JP', sans-serif;
+    font-weight: bold;
+    will-change: transform;
+
+    text-shadow:
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000,
+        0 0 10px rgba(0, 0, 0, 0.9);
+}
+
+/* カラーバリエーション */
+.danmaku-color-white {
+    color: #ffffff;
+}
+
+.danmaku-color-red {
+    color: #ff0000;
+}
+
+.danmaku-color-pink {
+    color: #ff8080;
+}
+
+.danmaku-color-orange {
+    color: #ffc000;
+}
+
+.danmaku-color-yellow {
+    color: #ffff00;
+}
+
+.danmaku-color-green {
+    color: #00ff00;
+}
+
+.danmaku-color-cyan {
+    color: #00ffff;
+}
+
+.danmaku-color-blue {
+    color: #0000ff;
+}
+
+.danmaku-color-purple {
+    color: #c000ff;
+}
+
+/* サイズバリエーション */
+.danmaku-size-small {
+    font-size: 24px !important;
+}
+
+.danmaku-size-medium {
+    font-size: 36px !important;
+}
+
+.danmaku-size-large {
+    font-size: 48px !important;
+}
+
+/* エフェクト: 虹色 */
+.danmaku-effect-rainbow {
+    background: linear-gradient(90deg,
+            #ff0000, #ff8000, #ffff00, #00ff00,
+            #00ffff, #0080ff, #8000ff, #ff0080);
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbow-shift 1s linear infinite;
+}
+
+@keyframes rainbow-shift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    100% {
+        background-position: 200% 50%;
+    }
+}
+
+/* エフェクト: グロー */
+.danmaku-effect-glow {
+    text-shadow:
+        0 0 10px currentColor,
+        0 0 20px currentColor,
+        0 0 30px currentColor,
+        -2px -2px 0 #000,
+        2px -2px 0 #000,
+        -2px 2px 0 #000,
+        2px 2px 0 #000;
+}
+
+/* 操作パネル */
+#control-panel {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: rgba(30, 30, 40, 0.95);
+    border-radius: 12px;
+    padding: 12px;
+    opacity: 0.3;
+    transition: opacity 0.3s;
+    pointer-events: auto;
+    z-index: 10000;
+    min-width: 200px;
+}
+
+#control-panel:hover {
+    opacity: 1;
+}
+
+.control-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #fff;
+    font-weight: bold;
+}
+
+.control-header button {
+    background: none;
+    border: none;
+    color: #aaa;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.control-header button:hover {
+    color: #ff6b6b;
+}
+
+.control-body {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.control-body p {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 12px;
+    text-align: center;
+}
+
+.control-body button {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #6bcb77, #4ecdc4);
+    color: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.control-body button:hover {
+    transform: scale(1.02);
+}
+
+#clear-btn {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a5a);
+}

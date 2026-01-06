@@ -10,6 +10,7 @@ export default defineConfig({
         rollupOptions: {
             input: {
                 popup: 'src/popup/popup.html',
+                danmakuWindow: 'src/danmaku-window/danmaku-window.html',
             },
         },
     },
