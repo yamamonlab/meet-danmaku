@@ -26,11 +26,22 @@ class DanmakuWindow {
         this.config = { ...DEFAULT_CONFIG, fontSize: 36 };  // 画面共有用に大きめ
         this.laneEndTimes = new Array(this.config.lanes).fill(0);
 
+        this.registerWithServiceWorker();
         this.setupMessageListener();
         this.setupControlButtons();
         this.startAnimationLoop();
 
         console.log('[DanmakuWindow] 弾幕ウィンドウを初期化したよ');
+    }
+
+    // Service Workerに自身を登録
+    private async registerWithServiceWorker(): Promise<void> {
+        try {
+            await chrome.runtime.sendMessage({ type: 'REGISTER_DANMAKU_WINDOW' });
+            console.log('[DanmakuWindow] Service Workerに登録完了');
+        } catch (e) {
+            console.error('[DanmakuWindow] Service Workerへの登録に失敗:', e);
+        }
     }
 
     private setupMessageListener(): void {
