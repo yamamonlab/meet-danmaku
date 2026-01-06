@@ -142,6 +142,7 @@ class DanmakuEngine {
     const danmaku = document.createElement('div');
     danmaku.className = 'danmaku-item';
     danmaku.textContent = displayText;
+    danmaku.style.left = '0';  // 初期位置はleft:0、CSSアニメーションでtranslateXを使う
 
     // カラーを決定
     let colorClass = 'danmaku-color-white';
