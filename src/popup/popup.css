@@ -1,9 +1,3 @@
-/**
- * ポップアップのスタイル
- * ダークテーマでモダンなUI
- */
-
-/* リセット */
 * {
     margin: 0;
     padding: 0;
@@ -11,70 +5,58 @@
 }
 
 body {
-    font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', -apple-system, BlinkMacSystemFont, sans-serif;
+    font-family: 'Hiragino Kaku Gothic ProN', 'メイリオ', sans-serif;
     background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
     color: #ffffff;
-    width: 300px;
-    min-height: 400px;
+    width: 280px;
+    min-height: 380px;
 }
 
 .popup-container {
-    padding: 20px;
+    padding: 16px;
 }
 
-/* ヘッダー */
 .header {
     text-align: center;
-    margin-bottom: 20px;
-    padding-bottom: 15px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .title {
-    font-size: 20px;
-    font-weight: bold;
-    margin-bottom: 4px;
+    font-size: 18px;
     background: linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
-    background-clip: text;
 }
 
 .subtitle {
-    font-size: 12px;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.6);
 }
 
-/* トグルセクション */
 .toggle-section {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .toggle-label {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 12px 16px;
+    padding: 10px 14px;
     background: rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
+    border-radius: 10px;
     cursor: pointer;
-    transition: background 0.2s;
-}
-
-.toggle-label:hover {
-    background: rgba(255, 255, 255, 0.1);
 }
 
 .toggle-text {
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 13px;
 }
 
-/* トグルスイッチ */
 .toggle-switch {
     position: relative;
-    width: 50px;
-    height: 26px;
+    width: 44px;
+    height: 24px;
 }
 
 .toggle-switch input {
@@ -86,20 +68,17 @@ body {
 .toggle-slider {
     position: absolute;
     cursor: pointer;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    inset: 0;
     background: rgba(255, 255, 255, 0.2);
-    border-radius: 26px;
+    border-radius: 24px;
     transition: 0.3s;
 }
 
 .toggle-slider::before {
     position: absolute;
     content: "";
-    height: 20px;
-    width: 20px;
+    height: 18px;
+    width: 18px;
     left: 3px;
     bottom: 3px;
     background: white;
@@ -112,111 +91,98 @@ body {
 }
 
 .toggle-switch input:checked+.toggle-slider::before {
-    transform: translateX(24px);
+    transform: translateX(20px);
 }
 
-/* 設定セクション */
 .settings-section {
-    margin-bottom: 20px;
+    margin-bottom: 16px;
+}
+
+.settings-section.disabled {
+    opacity: 0.4;
+    pointer-events: none;
 }
 
 .setting-item {
-    margin-bottom: 18px;
+    margin-bottom: 14px;
 }
 
 .setting-item label {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .setting-label {
-    font-size: 13px;
+    font-size: 12px;
     color: rgba(255, 255, 255, 0.9);
 }
 
 .setting-value {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: bold;
     color: #ffd93d;
 }
 
-/* スライダー */
 input[type="range"] {
     -webkit-appearance: none;
     width: 100%;
-    height: 6px;
+    height: 5px;
     background: rgba(255, 255, 255, 0.15);
     border-radius: 3px;
-    outline: none;
 }
 
 input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     background: linear-gradient(135deg, #ff6b6b, #ffd93d);
     border-radius: 50%;
     cursor: pointer;
-    box-shadow: 0 2px 6px rgba(255, 107, 107, 0.4);
-    transition: transform 0.2s;
 }
 
-input[type="range"]::-webkit-slider-thumb:hover {
-    transform: scale(1.1);
-}
-
-.setting-hint {
+.checkbox-label {
     display: flex;
-    justify-content: space-between;
-    margin-top: 4px;
-    font-size: 10px;
-    color: rgba(255, 255, 255, 0.4);
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    cursor: pointer;
 }
 
-/* アクションセクション */
+.checkbox-label input[type="checkbox"] {
+    width: 16px;
+    height: 16px;
+    accent-color: #ffd93d;
+}
+
 .action-section {
-    margin-bottom: 15px;
+    margin-bottom: 12px;
 }
 
 .test-button {
     width: 100%;
-    padding: 12px;
+    padding: 10px;
     border: none;
-    border-radius: 10px;
+    border-radius: 8px;
     background: linear-gradient(135deg, #6bcb77, #4ecdc4);
     color: white;
-    font-size: 14px;
+    font-size: 13px;
     font-weight: bold;
     cursor: pointer;
     transition: all 0.2s;
-    box-shadow: 0 4px 12px rgba(107, 203, 119, 0.3);
 }
 
 .test-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(107, 203, 119, 0.4);
+    transform: translateY(-1px);
 }
 
-.test-button:active {
-    transform: translateY(0);
-}
-
-/* フッター */
 .footer {
     text-align: center;
-    padding-top: 15px;
+    padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 .footer p {
-    font-size: 11px;
+    font-size: 10px;
     color: rgba(255, 255, 255, 0.4);
-}
-
-/* 無効時のスタイル */
-.settings-section.disabled {
-    opacity: 0.4;
-    pointer-events: none;
 }

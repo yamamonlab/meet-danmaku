@@ -1,0 +1,32 @@
+{
+  "name": "meet-danmaku",
+  "version": "0.2.0",
+  "description": "Google Meetのチャットメッセージをニコニコ動画風の「弾幕」として画面に流すChrome拡張機能",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yamamonlab/meet-danmaku.git"
+  },
+  "keywords": [
+    "chrome-extension",
+    "google-meet",
+    "danmaku"
+  ],
+  "author": "Sunwood-ai-labs",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/yamamonlab/meet-danmaku/issues"
+  },
+  "homepage": "https://github.com/yamamonlab/meet-danmaku#readme",
+  "devDependencies": {
+    "@crxjs/vite-plugin": "^2.0.0-beta.33",
+    "@types/chrome": "^0.1.32",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.0"
+  }
+}
