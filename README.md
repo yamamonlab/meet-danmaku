@@ -1,5 +1,7 @@
 # Meet Danmaku 🎯💬
 
+> **English summary:** A Chrome Extension (Manifest V3, TypeScript + Vite) that overlays Google Meet chat messages onto the screen in real time as Niconico-style scrolling "danmaku" comments—with customizable speed, font size, opacity, and one-click toggle.
+
 Google Meetのチャットメッセージをニコニコ動画風の「弾幕」として画面に流すChrome拡張機能
 
 ![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
@@ -19,7 +21,7 @@ Google Meetのチャットメッセージをニコニコ動画風の「弾幕」
 
 1. このリポジトリをクローン
    ```bash
-   git clone https://github.com/Sunwood-ai-labs/meet-danmaku.git
+   git clone https://github.com/yamamonlab/meet-danmaku.git
    ```
 
 2. Chromeで `chrome://extensions/` を開く
@@ -53,7 +55,7 @@ Google Meetのチャットメッセージをニコニコ動画風の「弾幕」
 
 ```bash
 # プロジェクトをクローン
-git clone https://github.com/Sunwood-ai-labs/meet-danmaku.git
+git clone https://github.com/yamamonlab/meet-danmaku.git
 cd meet-danmaku
 
 # Chromeで拡張機能を読み込んで開発
